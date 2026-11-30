@@ -6,3 +6,8 @@ def count_words(text):
 
 print(count_words("The cat and the hat"))
 print(count_words(""))
+
+"""
+{'the': 2, 'cat': 1, 'and': 1, 'hat': 1}
+{}
+"""

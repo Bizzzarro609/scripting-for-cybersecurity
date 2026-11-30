@@ -6,3 +6,10 @@ print(is_palindrome("Level"))
 print(is_palindrome("Never odd or even"))
 print(is_palindrome("python"))
 print(is_palindrome(""))
+
+"""
+True
+True
+False
+True
+"""
