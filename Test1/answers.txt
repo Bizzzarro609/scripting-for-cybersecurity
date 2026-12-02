@@ -1,0 +1,177 @@
+A1
+Command: find exam-data -type f -printf '.' | wc -c
+Answer: 28
+
+A2
+Command: find exam-data -type f -empty
+Answer: exam-data/case/evidence/empty.bin
+
+A3
+Command: find exam-data/case/evidence -maxdepth 1 -type f -exec file -- {} +
+Answer: exam-data/case/evidence/suspicious.dat: ELF, unknown class 154
+exam-data/case/evidence/notes.txt:      ASCII text
+exam-data/case/evidence/empty.bin:      empty
+exam-data/case/evidence/image.png:      PNG image data, 1 x 1, 8-bit/color RGBA, non-interlaced
+exam-data/case/evidence/passwords.txt:  ASCII text
+exam-data/case/evidence/archive.zip:    Zip archive data, at least v2.0 to extract, compression method=deflate
+exam-data/case/evidence/readme.md:      ASCII text
+
+A4
+Command: grep -Fc "Failed password" exam-data/case/logs/auth.log
+Answer: 45
+
+A5
+Command: grep -F 'Failed password' exam-data/case/logs/auth.log | awk '{for(i=1;i<NF;i++) if($i=="from") {print $(i+1); break}}' | sort | uniq -c | sort -nr | head -n 3
+Answer:  15 203.0.113.10
+         14 198.51.100.24
+         8 198.51.100.77
+
+A6
+Command: awk 'NF>=9 {print $9}' exam-data/case/logs/access.log | sort | uniq -c | sort -nr
+Answer:  1 203.0.113.77 - - [20/Sep/2026:08:39:26 +0100] "GET /admin HTTP/1.1" 200 7802 "-" "Mozilla/5.0"
+      1 203.0.113.77 - - [20/Sep/2026:08:35:20 +0100] "GET / HTTP/1.1" 200 5249 "-" "Mozilla/5.0"
+      1 203.0.113.77 - - [20/Sep/2026:08:20:46 +0100] "GET /index.html HTTP/1.1" 403 4662 "-" "Mozilla/5.0"
+      1 203.0.113.77 - - [20/Sep/2026:08:20:13 +0100] "GET /index.html HTTP/1.1" 404 9727 "-" "curl/8.4.0"
+      1 203.0.113.77 - - [20/Sep/2026:08:17:38 +0100] "GET /robots.txt HTTP/1.1" 404 4703 "-" "sqlmap/1.8"
+      1 203.0.113.77 - - [20/Sep/2026:08:17:10 +0100] "GET / HTTP/1.1" 200 9742 "-" "sqlmap/1.8"
+      1 203.0.113.77 - - [20/Sep/2026:08:15:11 +0100] "GET /wp-login.php HTTP/1.1" 200 7844 "-" "curl/8.4.0"
+      1 203.0.113.77 - - [20/Sep/2026:08:10:35 +0100] "GET /wp-login.php HTTP/1.1" 403 10066 "-" "curl/8.4.0"
+      1 203.0.113.77 - - [20/Sep/2026:08:08:59 +0100] "GET / HTTP/1.1" 200 9537 "-" "python-requests/2.31"
+      1 203.0.113.77 - - [20/Sep/2026:08:04:54 +0100] "GET / HTTP/1.1" 200 3847 "-" "python-requests/2.31"
+      1 203.0.113.77 - - [20/Sep/2026:08:04:10 +0100] "GET /assets/app.js HTTP/1.1" 404 5308 "-" "sqlmap/1.8"
+      1 203.0.113.77 - - [20/Sep/2026:08:00:40 +0100] "GET /admin HTTP/1.1" 403 7436 "-" "curl/8.4.0"
+      1 203.0.113.10 - - [20/Sep/2026:08:40:20 +0100] "GET /login HTTP/1.1" 200 1377 "-" "python-requests/2.31"
+      1 203.0.113.10 - - [20/Sep/2026:08:38:18 +0100] "GET / HTTP/1.1" 200 10859 "-" "curl/8.4.0"
+      1 203.0.113.10 - - [20/Sep/2026:08:37:45 +0100] "GET / HTTP/1.1" 200 5872 "-" "python-requests/2.31"
+      1 203.0.113.10 - - [20/Sep/2026:08:37:14 +0100] "GET /index.html HTTP/1.1" 200 2874 "-" "python-requests/2.31"
+      1 203.0.113.10 - - [20/Sep/2026:08:33:42 +0100] "GET /admin HTTP/1.1" 200 3580 "-" "python-requests/2.31"
+      1 203.0.113.10 - - [20/Sep/2026:08:32:46 +0100] "GET /login HTTP/1.1" 200 5775 "-" "Mozilla/5.0"
+      1 203.0.113.10 - - [20/Sep/2026:08:31:36 +0100] "GET /api/status HTTP/1.1" 403 981 "-" "Mozilla/5.0"
+      1 203.0.113.10 - - [20/Sep/2026:08:29:11 +0100] "GET / HTTP/1.1" 404 2002 "-" "python-requests/2.31"
+      1 203.0.113.10 - - [20/Sep/2026:08:25:56 +0100] "GET /wp-login.php HTTP/1.1" 200 6652 "-" "sqlmap/1.8"
+      1 203.0.113.10 - - [20/Sep/2026:08:25:28 +0100] "GET /admin HTTP/1.1" 200 10846 "-" "Mozilla/5.0"
+      1 203.0.113.10 - - [20/Sep/2026:08:22:59 +0100] "GET /login HTTP/1.1" 302 8374 "-" "sqlmap/1.8"
+      1 203.0.113.10 - - [20/Sep/2026:08:22:18 +0100] "GET / HTTP/1.1" 200 1161 "-" "Mozilla/5.0"
+      1 203.0.113.10 - - [20/Sep/2026:08:19:19 +0100] "GET /.env HTTP/1.1" 404 1621 "-" "sqlmap/1.8"
+      1 203.0.113.10 - - [20/Sep/2026:08:14:36 +0100] "GET /login HTTP/1.1" 403 9697 "-" "python-requests/2.31"
+      1 203.0.113.10 - - [20/Sep/2026:08:13:29 +0100] "GET / HTTP/1.1" 403 11200 "-" "curl/8.4.0"
+      1 203.0.113.10 - - [20/Sep/2026:08:07:18 +0100] "GET /robots.txt HTTP/1.1" 200 7742 "-" "Mozilla/5.0"
+      1 203.0.113.10 - - [20/Sep/2026:08:06:23 +0100] "GET / HTTP/1.1" 200 2905 "-" "curl/8.4.0"
+      1 203.0.113.10 - - [20/Sep/2026:08:05:12 +0100] "GET / HTTP/1.1" 302 7389 "-" "Mozilla/5.0"
+      1 203.0.113.10 - - [20/Sep/2026:08:02:39 +0100] "GET / HTTP/1.1" 200 1764 "-" "python-requests/2.31"
+      1 203.0.113.10 - - [20/Sep/2026:08:01:17 +0100] "GET /admin HTTP/1.1" 200 5392 "-" "sqlmap/1.8"
+      1 203.0.113.10 - - [20/Sep/2026:08:00:13 +0100] "GET /assets/app.js HTTP/1.1" 200 4754 "-" "Mozilla/5.0"
+      1 198.51.100.99 - - [20/Sep/2026:08:36:10 +0100] "GET / HTTP/1.1" 404 11418 "-" "sqlmap/1.8"
+      1 198.51.100.99 - - [20/Sep/2026:08:28:26 +0100] "GET /admin HTTP/1.1" 200 2655 "-" "curl/8.4.0"
+      1 198.51.100.99 - - [20/Sep/2026:08:23:22 +0100] "GET / HTTP/1.1" 403 7624 "-" "python-requests/2.31"
+      1 198.51.100.99 - - [20/Sep/2026:08:21:15 +0100] "GET /admin HTTP/1.1" 403 10950 "-" "Mozilla/5.0"
+      1 198.51.100.99 - - [20/Sep/2026:08:18:39 +0100] "GET /login HTTP/1.1" 404 1112 "-" "python-requests/2.31"
+      1 198.51.100.99 - - [20/Sep/2026:08:14:09 +0100] "GET /assets/app.js HTTP/1.1" 200 348 "-" "sqlmap/1.8"
+      1 198.51.100.99 - - [20/Sep/2026:08:13:03 +0100] "GET /wp-login.php HTTP/1.1" 500 5669 "-" "python-requests/2.31"
+      1 198.51.100.99 - - [20/Sep/2026:08:11:25 +0100] "GET /robots.txt HTTP/1.1" 200 666 "-" "sqlmap/1.8"
+      1 198.51.100.99 - - [20/Sep/2026:08:09:27 +0100] "GET /index.html HTTP/1.1" 500 4617 "-" "sqlmap/1.8"
+      1 198.51.100.99 - - [20/Sep/2026:08:01:39 +0100] "GET /index.html HTTP/1.1" 200 835 "-" "sqlmap/1.8"
+      1 198.51.100.24 - - [20/Sep/2026:08:40:51 +0100] "GET /login HTTP/1.1" 200 7488 "-" "Mozilla/5.0"
+      1 198.51.100.24 - - [20/Sep/2026:08:40:01 +0100] "GET /assets/app.js HTTP/1.1" 302 8432 "-" "python-requests/2.31"
+      1 198.51.100.24 - - [20/Sep/2026:08:35:52 +0100] "GET /api/status HTTP/1.1" 200 6756 "-" "Mozilla/5.0"
+      1 198.51.100.24 - - [20/Sep/2026:08:34:10 +0100] "GET /index.html HTTP/1.1" 200 7175 "-" "sqlmap/1.8"
+      1 198.51.100.24 - - [20/Sep/2026:08:29:35 +0100] "GET /assets/app.js HTTP/1.1" 404 10097 "-" "Mozilla/5.0"
+      1 198.51.100.24 - - [20/Sep/2026:08:28:04 +0100] "GET /login HTTP/1.1" 404 11933 "-" "sqlmap/1.8"
+      1 198.51.100.24 - - [20/Sep/2026:08:26:56 +0100] "GET /login HTTP/1.1" 200 1647 "-" "Mozilla/5.0"
+      1 198.51.100.24 - - [20/Sep/2026:08:26:34 +0100] "GET /index.html HTTP/1.1" 200 6252 "-" "python-requests/2.31"
+      1 198.51.100.24 - - [20/Sep/2026:08:24:56 +0100] "GET /admin HTTP/1.1" 403 9907 "-" "sqlmap/1.8"
+      1 198.51.100.24 - - [20/Sep/2026:08:19:44 +0100] "GET /admin HTTP/1.1" 200 4110 "-" "python-requests/2.31"
+      1 198.51.100.24 - - [20/Sep/2026:08:18:06 +0100] "GET /index.html HTTP/1.1" 200 6062 "-" "curl/8.4.0"
+      1 198.51.100.24 - - [20/Sep/2026:08:16:03 +0100] "GET /login HTTP/1.1" 403 2031 "-" "sqlmap/1.8"
+      1 198.51.100.24 - - [20/Sep/2026:08:15:30 +0100] "GET /wp-login.php HTTP/1.1" 200 10731 "-" "curl/8.4.0"
+      1 198.51.100.24 - - [20/Sep/2026:08:12:04 +0100] "GET / HTTP/1.1" 200 2997 "-" "sqlmap/1.8"
+      1 198.51.100.24 - - [20/Sep/2026:08:09:49 +0100] "GET /robots.txt HTTP/1.1" 403 10055 "-" "Mozilla/5.0"
+      1 198.51.100.24 - - [20/Sep/2026:08:08:25 +0100] "GET /login HTTP/1.1" 200 3383 "-" "python-requests/2.31"
+      1 198.51.100.24 - - [20/Sep/2026:08:07:54 +0100] "GET / HTTP/1.1" 200 9746 "-" "python-requests/2.31"
+      1 198.51.100.24 - - [20/Sep/2026:08:05:46 +0100] "GET /wp-login.php HTTP/1.1" 200 4926 "-" "Mozilla/5.0"
+      1 198.51.100.24 - - [20/Sep/2026:08:02:14 +0100] "GET /api/status HTTP/1.1" 404 10993 "-" "sqlmap/1.8"
+      1 192.168.1.35 - - [20/Sep/2026:08:38:47 +0100] "GET /api/status HTTP/1.1" 200 11279 "-" "sqlmap/1.8"
+      1 192.168.1.35 - - [20/Sep/2026:08:34:42 +0100] "GET /admin HTTP/1.1" 200 1300 "-" "python-requests/2.31"
+      1 192.168.1.35 - - [20/Sep/2026:08:32:06 +0100] "GET /admin HTTP/1.1" 403 7379 "-" "python-requests/2.31"
+      1 192.168.1.35 - - [20/Sep/2026:08:30:29 +0100] "GET / HTTP/1.1" 403 2444 "-" "Mozilla/5.0"
+      1 192.168.1.35 - - [20/Sep/2026:08:21:42 +0100] "GET /login HTTP/1.1" 403 378 "-" "python-requests/2.31"
+      1 192.168.1.35 - - [20/Sep/2026:08:12:30 +0100] "GET /admin HTTP/1.1" 500 2815 "-" "python-requests/2.31"
+      1 192.168.1.35 - - [20/Sep/2026:08:11:02 +0100] "GET / HTTP/1.1" 200 10413 "-" "curl/8.4.0"
+      1 192.168.1.20 - - [20/Sep/2026:08:36:52 +0100] "GET /assets/app.js HTTP/1.1" 200 8704 "-" "sqlmap/1.8"
+      1 192.168.1.20 - - [20/Sep/2026:08:33:17 +0100] "GET /robots.txt HTTP/1.1" 302 864 "-" "python-requests/2.31"
+      1 192.168.1.20 - - [20/Sep/2026:08:31:00 +0100] "GET /admin HTTP/1.1" 200 5705 "-" "sqlmap/1.8"
+      1 192.168.1.20 - - [20/Sep/2026:08:30:06 +0100] "GET /index.html HTTP/1.1" 403 5871 "-" "python-requests/2.31"
+      1 192.168.1.20 - - [20/Sep/2026:08:27:36 +0100] "GET /api/status HTTP/1.1" 404 9728 "-" "Mozilla/5.0"
+      1 192.168.1.20 - - [20/Sep/2026:08:24:31 +0100] "GET / HTTP/1.1" 302 2187 "-" "Mozilla/5.0"
+      1 192.168.1.20 - - [20/Sep/2026:08:23:46 +0100] "GET /login HTTP/1.1" 200 8152 "-" "Mozilla/5.0"
+      1 192.168.1.20 - - [20/Sep/2026:08:16:36 +0100] "GET / HTTP/1.1" 500 1712 "-" "Mozilla/5.0"
+      1 192.168.1.20 - - [20/Sep/2026:08:06:48 +0100] "GET /wp-login.php HTTP/1.1" 302 8273 "-" "curl/8.4.0"
+      1 192.168.1.20 - - [20/Sep/2026:08:03:41 +0100] "GET /assets/app.js HTTP/1.1" 200 10766 "-" "sqlmap/1.8"
+      1 192.168.1.20 - - [20/Sep/2026:08:03:20 +0100] "GET /wp-login.php HTTP/1.1" 200 6837 "-" "curl/8.4.0"
+
+A7
+Command: awk -F',' 'NR>1 {sub(/\r$/, ""); if($3=="disabled") print $1}' exam-data/intel/users.csv
+Answer: david
+        frank
+        heidi
+
+A8
+Command: find exam-data -type f -name '*.log' -print0 | xargs -0 -r wc -l
+Answer: 184 exam-data/intel/auth.log
+  220 exam-data/intel/access.log
+    5 exam-data/case/logs/firewall.log
+   60 exam-data/case/logs/auth.log
+   80 exam-data/case/logs/access.log
+    1 exam-data/case/nested/archive/old.log
+  550 total
+
+
+B1
+Tested with exam-data/case/logs/auth.log ; exit code 0
+Tested with exam-data/case/evidence/empty.bin ; exit code 3 
+Tested with  file name that does not exist ; exit code 2
+Tested with no arguments ; exit code 1
+
+B2
+IP       : 203.0.113.10
+Failed   : 15
+Accepted : 0
+Risk     : HIGH
+Watchlist: yes
+BLOCK 203.0.113.10 -> 10.0.0.10:22
+
+IP       : 198.51.100.77
+Failed   : 8
+Accepted : 0
+Risk     : MEDIUM
+Watchlist: no
+Firewall: no entries
+
+IP       : 192.168.1.20
+Failed   : 0
+Accepted : 6
+Risk     : NONE
+Watchlist: no
+ALLOW 192.168.1.20 -> 10.0.0.10:443
+
+IP       : 203.0.113.1
+Failed   : 0
+Accepted : 0
+Risk     : NONE
+Watchlist: no
+Firewall: no entries
+
+IP:abc
+Error: Provide one IPv4 address
+
+B2(q)
+Based on output,bigger gap in the server's defences represented by 203.0.113.10. As we can see,the number failed attemtpts at 203.0.113.10 was more(15 in comparasment to 8)
+Also Risk is higher on 203.0.113.10. And it also had an entry to IOC list.
+
+B3(q)
+I wouldn't listen to colleagues and will still use empty.bi, as hash itself can't give any proofs or thoughts that is a malicious.Also if file is empty, does not mean by
+default that this is malicious
+
+B4(q)
+No, i didnt recieve any alert messages
+Targeted account was aliuce with 6 logins
